@@ -61,7 +61,7 @@ const config: Config = {
         {to: 'docs/react/getting-started-react', label: 'React.js', position: 'left'},
         {to: '/docs/typescript/ts-installation', label: 'TypeScript', position: 'left'},
         {to: '/docs/next-js/next-recap', label: 'Next.js', position: 'left'},
-        {to: '/docs/node-express/node-installation', label: 'Node.js', position: 'left'},
+        {to: '/docs/node-express/node-fundamental', label: 'Node.js', position: 'left'},
         {to: 'docs/node-express/Express/express-why', label: 'Express.js', position: 'left'},
         {to: '/docs/databases/dm-recap', label: 'Databases', position: 'left'},
         {to: '/docs/Redis/redis', label: 'Redis', position: 'left'},
