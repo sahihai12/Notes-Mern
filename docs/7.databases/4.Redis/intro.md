@@ -1,10 +1,9 @@
 ---
 id: redis
-title: Redis 
+title: Get-started 
 ---
-
-### What is Redis?
-**Answer**: Redis is an open-source, in-memory data structure store, used as a database, cache, and message broker. It supports different data types such as strings, lists, sets, hashes, and sorted sets. Redis is known for its high performance, persistence, and support for atomic operations.
+# Redis
+> Redis is an open-source, in-memory data structure store, used as a database, cache, and message broker. It supports different data types such as strings, lists, sets, hashes, and sorted sets. Redis is known for its high performance, persistence, and support for atomic operations.
 
 ### What is the difference between Redis and Memcached?
 **Answer**: Redis is more feature-rich, supporting multiple data types like lists, sets, and sorted sets, and it also supports persistence and replication.

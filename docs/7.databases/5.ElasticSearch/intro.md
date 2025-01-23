@@ -1,8 +1,9 @@
 ---
 id: elasticsearch
-title: Elasticsearch 
+title: Get-started 
 ---
 
+# Elasticsearch
 > Elasticsearch is a powerful, distributed search and analytics engine used for various applications, such as logging, monitoring, and real-time search engines. It is built on top of Apache Lucene and enables full-text search, structured search, and powerful analytics. It is commonly used for log analysis, application search, and business intelligence applications due to its high performance, scalability, and real-time capabilities.
 
 * Key Features of Elasticsearch:
