@@ -63,6 +63,7 @@ const config: Config = {
         {to: '/docs/next-js/next-interview', label: 'Next.js', position: 'left'},
         {to: '/docs/node-express/node-fundamental', label: 'Node.js', position: 'left'},
         {to: 'docs/node-express/Express/express-why', label: 'Express.js', position: 'left'},
+        {to: 'docs/nest/nest-js', label: 'Next.js', position: 'left'},
         {
           label: 'Databases', 
           position: 'left',
