@@ -115,6 +115,11 @@ const config: Config = {
           ],
         },
         {
+          label: "Devops",
+          position: "left",
+          items: [{ to: "/docs/devops/devops-roadmap", label: "Roadmap" }],
+        },
+        {
           href: "https://github.com/sahihai12",
           label: "GitHub",
           position: "right",
