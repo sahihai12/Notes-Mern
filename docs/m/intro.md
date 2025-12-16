@@ -44,6 +44,55 @@ title: Time-Table
 
 
 
+### 📁 EXACT DEVOPS PROJECT REPO STRUCTURE
+
+```bash title="🔥 Project: Production-Ready MERN + DevOps"
+
+mern-devops-project/
+│
+├── frontend/
+│   ├── Dockerfile
+│   └── nginx.conf
+│
+├── backend/
+│   ├── Dockerfile
+│   └── .env.example
+│
+├── docker-compose.yml
+│
+├── k8s/
+│   ├── frontend-deployment.yaml
+│   ├── backend-deployment.yaml
+│   ├── service.yaml
+│   ├── ingress.yaml
+│   ├── configmap.yaml
+│   └── secrets.yaml
+│
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yaml
+│
+├── scripts/
+│   ├── deploy.sh
+│   └── rollback.sh
+│
+├── monitoring/
+│   ├── prometheus.yaml
+│   └── grafana-dashboard.json
+│
+└── README.md
+
+
+
+```
+
+🔥 Features to Highlight
+
+- Dockerized MERN app
+- CI/CD pipeline
+- Kubernetes deployment
+- Monitoring dashboards
+- Zero-downtime deployment
 
 ## ⏰ Time Table
 
