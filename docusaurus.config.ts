@@ -57,23 +57,18 @@ const config: Config = {
       },
       items: [
         {
-          to: "/docs/Css/css-interview-questions",
-          label: "CSS",
-          position: "left",
-        },
-        {
           to: "/docs/javascript/getting-started",
           label: "Javascript",
           position: "left",
         },
         {
-          to: "docs/react/getting-started-react",
-          label: "React.js",
+          to: "/docs/typescript/ts-installation",
+          label: "TypeScript",
           position: "left",
         },
         {
-          to: "/docs/typescript/ts-installation",
-          label: "TypeScript",
+          to: "docs/react/getting-started-react",
+          label: "React.js",
           position: "left",
         },
         {
@@ -87,37 +82,52 @@ const config: Config = {
           position: "left",
         },
         {
-          to: "docs/node-express/Express/express-why",
-          label: "Express.js",
-          position: "left",
-        },
-        { to: "docs/nest/nest-js", label: "Next.js", position: "left" },
-        {
-          to: "docs/kafka/apache-kafka",
-          label: "Apache Kafka",
+          to: "docs/nest/nest-js",
+          label: "Nest.js",
           position: "left",
         },
         {
-          label: "Databases",
+          to: "/docs/devops/devops-roadmap",
+          label: "DevOps",
+          position: "left",
+        },
+        {
+          to: "/docs/databases/MongoDB/mongo",
+          label: "MongoDB",
+          position: "left",
+        },
+        {
+          to: "/docs/databases/MySql/mysql-interview-questions",
+          label: "MySql",
+          position: "left",
+        },
+        {
+          label: "Others",
           position: "left",
           items: [
-            { to: "/docs/databases/dm-recap", label: "Get Started" },
             {
-              to: "/docs/databases/MySql/mysql-interview-questions",
-              label: "MySql",
+              to: "docs/kafka/apache-kafka",
+              label: "Apache Kafka",
             },
-            { to: "/docs/databases/MongoDB/mongo", label: "MongoDB" },
-            { to: "/docs/databases/Redis/redis", label: "Redis" },
             {
               to: "/docs/databases/ElasticSearch/elasticsearch",
               label: "ElasticSearch",
             },
+            {
+              to: "/docs/databases/Redis/redis",
+              label: "Redis",
+            },
           ],
         },
         {
-          label: "Devops",
+          label: "Extra",
           position: "left",
-          items: [{ to: "/docs/devops/devops-roadmap", label: "Roadmap" }],
+          items: [
+            {
+              to: "/docs/Css/css-interview-questions",
+              label: "CSS",
+            },
+          ],
         },
         {
           href: "https://github.com/sahihai12",
