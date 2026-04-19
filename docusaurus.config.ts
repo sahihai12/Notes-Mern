@@ -72,7 +72,7 @@ const config: Config = {
           position: "left",
         },
         {
-          to: "/docs/next-js/next-interview",
+          to: "/docs/next-js/getting-started",
           label: "Next.js",
           position: "left",
         },

@@ -1,6 +1,6 @@
 ---
 id: write-concerns-atomicity-15
-title: Write Internals: Concerns & Atomicity
+title: "Write Internals: Concerns & Atomicity"
 ---
 
 # Write Internals: Concerns & Atomicity
