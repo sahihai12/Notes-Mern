@@ -161,7 +161,16 @@ const config: Config = {
               to: "/docs/Css/css-interview-questions",
               label: "CSS",
             },
+            {
+              to: "/docs/mini-projects/youtube-scraper",
+              label: "Mini Projects",
+            },
           ],
+        },
+        {
+          to: "/docs/current-project/system-architecture",
+          label: "Current Project",
+          position: "left",
         },
         {
           to: "/docs/system-design/intro",
