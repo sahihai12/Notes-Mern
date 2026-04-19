@@ -1,0 +1,8 @@
+{
+  "label": "Case Studies (HLD & LLD)",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "High-Level and Low-Level architecture of real-world apps."
+  }
+}

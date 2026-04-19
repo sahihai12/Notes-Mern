@@ -39,4 +39,4 @@ We will follow a 4-Phase approach to help you master Machine Coding rounds:
 
 ---
 
-**Next Step:** [Common Principles](./0-Common-Principles/01-dry-kiss-yagni.md)
+**Next Step:** [Foundations: OOPs Principles](./01-foundations/1-oops-principles.md)

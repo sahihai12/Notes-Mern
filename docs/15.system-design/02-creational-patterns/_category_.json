@@ -1,0 +1,8 @@
+{
+  "label": "Creational Patterns",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Patterns for object creation logic."
+  }
+}

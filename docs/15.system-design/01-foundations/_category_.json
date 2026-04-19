@@ -1,0 +1,8 @@
+{
+  "label": "Foundations & SOLID",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "description": "The base stones of System Design: OOPs, SOLID, and UML."
+  }
+}

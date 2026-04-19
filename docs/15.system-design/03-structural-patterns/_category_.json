@@ -1,0 +1,8 @@
+{
+  "label": "Structural Patterns",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Patterns for composing classes and objects."
+  }
+}
