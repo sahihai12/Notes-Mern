@@ -138,3 +138,78 @@ a.btn-goto:hover{
   color: #fff;
   background: #e7a143;
 }
+/* Premium Definition Hover Cards */
+.def-container {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+  color: #ff00a9;
+  border-bottom: 2px dotted #ff00a9;
+  transition: all 0.2s ease;
+}
+
+.def-container:hover {
+  color: #ff55ff;
+}
+
+.def-icon {
+  margin-left: 4px;
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+
+.def-popover {
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  width: 280px;
+  background: rgba(15, 15, 15, 0.95);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 
+              0 0 20px rgba(255, 0, 169, 0.3);
+  z-index: 99999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  color: #fff !important;
+  line-height: 1.5;
+  text-align: left;
+  pointer-events: none;
+}
+
+.def-popover-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.def-title {
+  display: block;
+  font-weight: bold;
+  font-size: 1.1em;
+  margin-bottom: 8px;
+  color: #00e5ff;
+}
+
+.def-content {
+  font-size: 0.95em;
+  color: #f0f0f0;
+  white-space: normal;
+}
+
+.def-popover::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -8px;
+  border-width: 8px;
+  border-style: solid;
+  border-color: rgba(15, 15, 15, 0.95) transparent transparent transparent;
+}

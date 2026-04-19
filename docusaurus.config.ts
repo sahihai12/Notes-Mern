@@ -86,38 +86,41 @@ const config: Config = {
           label: "Nest.js",
           position: "left",
         },
+
         {
-          to: "/docs/devops/devops-roadmap",
-          label: "DevOps",
-          position: "left",
-        },
-        {
-          to: "/docs/databases/MongoDB/mongo",
-          label: "MongoDB",
-          position: "left",
-        },
-        {
-          to: "/docs/databases/MySql/mysql-interview-questions",
-          label: "MySql",
-          position: "left",
-        },
-        {
-          label: "Others",
+          label: "Databases",
           position: "left",
           items: [
+            {
+              to: "/docs/databases/dm-recap",
+              label: "Database Overview",
+            },
+            {
+              to: "/docs/mysql/mysql-foundations",
+              label: "MySql",
+            },
+            {
+              to: "/docs/mongodb/01-getting-started",
+              label: "MongoDB",
+            },
+            {
+              to: "/docs/redis/redis-basics",
+              label: "Redis",
+            },
+            {
+              to: "/docs/elasticsearch/elastic-architecture",
+              label: "ElasticSearch",
+            },
             {
               to: "docs/kafka/apache-kafka",
               label: "Apache Kafka",
             },
-            {
-              to: "/docs/databases/ElasticSearch/elasticsearch",
-              label: "ElasticSearch",
-            },
-            {
-              to: "/docs/databases/Redis/redis",
-              label: "Redis",
-            },
           ],
+        },
+        {
+          to: "/docs/devops/devops-roadmap",
+          label: "DevOps",
+          position: "left",
         },
         {
           label: "Extra",
@@ -128,6 +131,11 @@ const config: Config = {
               label: "CSS",
             },
           ],
+        },
+        {
+          to: "/docs/system-design/intro",
+          label: "System Design",
+          position: "left",
         },
         {
           href: "https://github.com/sahihai12",
