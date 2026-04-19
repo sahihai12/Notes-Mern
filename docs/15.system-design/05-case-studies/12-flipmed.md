@@ -59,4 +59,4 @@ class Clinic {
 
 ---
 
-**[← Back to Intro](../01-intro.md)** | **[Mastery Home](../../)**
+**[← Back to Intro](../01-intro.md)** | **[Mastery Home](../../15.system-design/01-intro.md)**

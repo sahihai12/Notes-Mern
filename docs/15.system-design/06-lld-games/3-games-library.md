@@ -54,4 +54,4 @@ class Knight extends Piece {
 
 ---
 
-**Next Step:** [Design Data Structures: HashMap & Heap](../3-Data-Structures/01-design-ds.md)
+**Next Step:** [Design Data Structures: HashMap & Heap](../01-foundations/5-design-ds.md)

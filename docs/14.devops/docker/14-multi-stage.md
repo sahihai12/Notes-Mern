@@ -47,4 +47,4 @@ CMD ["nginx", "-g", "daemon off;"]
 
 ---
 
-**[← Back to Linux Mastery](../linux/fundamentals.md)** | **[DevOps Home](../)**
+**[← Back to Linux Mastery](../../14.devops/linux/01-fundamentals.md)** | **[DevOps Home](../../14.devops/docker/01-basics.md)**

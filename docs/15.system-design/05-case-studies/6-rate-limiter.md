@@ -60,4 +60,4 @@ class RedisRateLimiter {
 
 ---
 
-**Next Step:** [Design Parking Lot](./parking-lot.md)
+**Next Step:** [Design Parking Lot](./7-parking-lot.md)

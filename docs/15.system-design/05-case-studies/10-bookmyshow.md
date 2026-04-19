@@ -63,4 +63,4 @@ class BookingService {
 
 ---
 
-**Next Step:** [Design Splitwise](./splitwise.md)
+**Next Step:** [Design Splitwise](./5-splitwise-vending.md)

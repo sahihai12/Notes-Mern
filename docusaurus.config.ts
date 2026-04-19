@@ -110,11 +110,11 @@ const config: Config = {
               label: "MongoDB",
             },
             {
-              to: "/docs/redis/redis-basics",
+              to: "/docs/redis/intro",
               label: "Redis",
             },
             {
-              to: "/docs/elasticsearch/elastic-architecture",
+              to: "/docs/elasticsearch/elastic-stack-overview",
               label: "ElasticSearch",
             },
             {

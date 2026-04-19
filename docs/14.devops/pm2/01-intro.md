@@ -42,4 +42,4 @@ Instead of typing long commands, we use a `ecosystem.config.js` file. It's like 
 
 ---
 
-**Next Step:** [Git Mastery: Version Control Basics](../git/vcs.md)
+**Next Step:** [Git Mastery: Version Control Basics](../../14.devops/git/01-vcs.md)

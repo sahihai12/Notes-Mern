@@ -45,4 +45,4 @@ JSON.GET user:101 .favorites.color
 ---
 
 **You have completed the Redis Mastery Series!** 🏆 
-**[← Back to Start](./01-intro.md)** | **[Next Track: Elasticsearch Mastery](../../elasticsearch/intro.md)**
+**[← Back to Start](./01-intro.md)** | **[Next Track: Elasticsearch Mastery](../11.elasticsearch/01-elk-architecture.md)**

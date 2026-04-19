@@ -57,4 +57,4 @@ class Trip {
 
 ---
 
-**Next Step:** [BookMyShow LLD](./bookmyshow.md)
+**Next Step:** [BookMyShow LLD](./10-bookmyshow.md)

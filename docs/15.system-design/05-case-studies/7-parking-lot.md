@@ -65,4 +65,4 @@ class Level {
 
 ---
 
-**Next Step:** [Design Amazon Locker](./amazon-locker.md)
+**Next Step:** [Design Amazon Locker](./8-amazon-locker.md)

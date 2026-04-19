@@ -36,4 +36,4 @@ title: "Git & Version Control"
 
 ---
 
-**Next Step:** [Linux Mastery: Fundamentals](../linux/fundamentals.md)
+**Next Step:** [Linux Mastery: Fundamentals](../../14.devops/linux/01-fundamentals.md)

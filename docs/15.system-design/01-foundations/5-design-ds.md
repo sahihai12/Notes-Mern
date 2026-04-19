@@ -53,4 +53,4 @@ class MyHashMap<K, V> {
 
 ---
 
-**Next Step:** [Case Studies: FlipMed & Customer Issues](../2-Case-Studies/09-flipmed.md)
+**Next Step:** [Case Studies: FlipMed & Customer Issues](../05-case-studies/12-flipmed.md)

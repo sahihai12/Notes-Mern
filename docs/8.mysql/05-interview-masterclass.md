@@ -28,4 +28,4 @@ title: MySQL Interview Masterclass
 
 ---
 
-**[← Back to Overview](../1.intro.md)** | **[Back to Databases Roadmap](../1.intro.md)**
+**[← Back to Overview](../7.databases/1.intro.md)** | **[Back to Databases Roadmap](../7.databases/1.intro.md)**

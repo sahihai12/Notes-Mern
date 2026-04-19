@@ -66,4 +66,4 @@ class Locker {
 
 ---
 
-**Next Step:** [Design Uber LLD](./uber.md)
+**Next Step:** [Design Uber LLD](./9-uber-booking.md)

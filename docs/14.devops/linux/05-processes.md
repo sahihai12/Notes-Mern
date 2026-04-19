@@ -43,4 +43,4 @@ tar -czvf logs_backup.tar.gz /var/log/nginx
 
 ---
 
-**Next Step:** [Networking for DevOps: The OSI Model](../networking/osi-model.md)
+**Next Step:** [Networking for DevOps: The OSI Model](../../14.devops/networking/01-osi-model.md)

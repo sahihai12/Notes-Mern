@@ -35,4 +35,4 @@ title: "Network Troubleshooting Commands"
 
 ---
 
-**Next Step:** [Docker Hero Series: The Basics](../docker/basics.md)
+**Next Step:** [Docker Hero Series: The Basics](../../14.devops/docker/01-basics.md)

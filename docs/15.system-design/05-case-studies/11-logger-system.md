@@ -66,4 +66,4 @@ class InfoLogger extends AbstractLogger {
 
 ---
 
-**Next Step:** [Design Chess & Snakes and Ladders](./games.md)
+**Next Step:** [Design Chess & Snakes and Ladders](../06-lld-games/1-chess-tic-tac-toe.md)

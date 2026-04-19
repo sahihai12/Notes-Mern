@@ -96,4 +96,4 @@ const myRobot = new Robot(new VacuumCleaner(), new Wheels());
 
 ---
 
-**Next Step:** [SOLID Principles Masterclass](../1-SOLID-Principles/01-srp.md)
+**Next Step:** [SOLID Principles Masterclass](./3-solid-principles/01-srp.md)
