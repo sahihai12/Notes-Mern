@@ -1,0 +1,8 @@
+{
+  "label": "Networking Mastery",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Fundamental networking concepts for DevOps engineers."
+  }
+}

@@ -30,12 +30,40 @@ title: Final Interview Masterclass
 **Answer:** Using `OFFSET 1000000 LIMIT 10` is very slow because MySQL has to read and discard a million rows just to get the 10 you want.
 - **Solution:** Use **Keyset Pagination** (e.g., `WHERE id > last_seen_id LIMIT 10`) which allows the database to use an index to jump directly to the right spot.
 
-## 🏆 Final Checklist
-1. [x] Can you explain **Joins** with a diagram?
-2. [x] Do you know the difference between **DDL** and **DML**?
-3. [x] Can you write a **Window Function** to rank users?
-4. [x] Do you understand **Index Maintenance**?
-5. [x] Can you explain **ACID** properties?
+## 🏆 Final Checklist (The "Cheat Sheet" Answers)
+
+### 1. Can you explain Joins with a diagram?
+**Answer:** Think of two circles.
+- **INNER JOIN:** Only the middle part where they overlap (Matches in both).
+- **LEFT JOIN:** The whole left circle + the overlap.
+- **FULL JOIN:** Both circles entirely (All data from both).
+
+### 2. Difference between DDL and DML?
+**Answer:**
+- **DDL (Data Definition Language):** Like building the **House**. Commands: `CREATE`, `ALTER`, `DROP`, `TRUNCATE`.
+- **DML (Data Manipulation Language):** Like moving **Furniture** into the house. Commands: `INSERT`, `UPDATE`, `DELETE`, `SELECT`.
+
+### 3. Write a Window Function to rank users?
+**Answer:**
+```sql
+SELECT 
+  name, 
+  score, 
+  RANK() OVER (ORDER BY score DESC) as my_rank 
+FROM users;
+```
+
+### 4. What is Index Maintenance?
+**Answer:** Indexes are like the "Index" of a book.
+- They speed up searching but **slow down writing** (because the index must be updated every time you add a page).
+- **Maintenance:** We must regularly delete unused indexes and monitor "Fragmentation" to keep the database fast.
+
+### 5. Can you explain ACID properties?
+**Answer:** 
+- **A (Atomicity):** "All or Nothing." If the server crashes halfway through a bank transfer, it cancels everything. No money is lost.
+- **C (Consistency):** The data must follow all rules (e.g., balance cannot be negative).
+- **I (Isolation):** Two people can't buy the same last concert ticket at the same time. One must finish before the other starts.
+- **D (Durability):** Once you hit "Save," it's saved forever, even if the power goes out.
 
 ---
 

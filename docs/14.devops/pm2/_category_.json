@@ -1,0 +1,8 @@
+{
+  "label": "PM2 Process Manager",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "Production process management for Node.js applications."
+  }
+}

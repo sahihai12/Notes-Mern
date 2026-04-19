@@ -118,9 +118,34 @@ const config: Config = {
           ],
         },
         {
-          to: "/docs/devops/devops-roadmap",
           label: "DevOps",
           position: "left",
+          items: [
+            {
+              to: "/docs/devops/linux/fundamentals",
+              label: "Linux Mastery",
+            },
+            {
+              to: "/docs/devops/networking/osi-model",
+              label: "Networking",
+            },
+            {
+              to: "/docs/devops/docker/basics",
+              label: "Docker Hero",
+            },
+            {
+              to: "/docs/devops/git/vcs",
+              label: "Git Mastery",
+            },
+            {
+              to: "/docs/devops/pm2/intro",
+              label: "PM2 Process Manager",
+            },
+            {
+              to: "/docs/devops/shell-scripting/bash-basics",
+              label: "Bash Scripting",
+            },
+          ],
         },
         {
           label: "Extra",

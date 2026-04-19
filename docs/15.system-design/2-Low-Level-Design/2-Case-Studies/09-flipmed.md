@@ -1,6 +1,6 @@
 ---
 id: flipmed
-title: Case Study: FlipMed & Customer Issues
+title: "Case Study: FlipMed & Customer Issues"
 ---
 
 # 🏥 Machine Coding Cases: FlipMed & Ticketing

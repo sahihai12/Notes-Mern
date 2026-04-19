@@ -1,6 +1,6 @@
 ---
 id: games
-title: Design Games: Chess & Snakes
+title: "Design Games: Chess & Snakes"
 ---
 
 # ♟️ Design Games (Chess & Snakes and Ladders)

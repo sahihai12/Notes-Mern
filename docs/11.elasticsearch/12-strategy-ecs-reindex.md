@@ -1,6 +1,6 @@
 ---
 id: strategy-ecs-reindex
-title: Data Strategy: Reindexing & ECS
+title: "Data Strategy: Reindexing & ECS"
 ---
 
 # Data Strategy: Reindexing & ECS
