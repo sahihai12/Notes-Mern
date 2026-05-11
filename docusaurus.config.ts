@@ -121,6 +121,10 @@ const config: Config = {
               to: "docs/kafka/apache-kafka",
               label: "Apache Kafka",
             },
+            {
+              to: "docs/rabbitmq/rabbitmq-intro",
+              label: "RabbitMQ",
+            },
           ],
         },
         {

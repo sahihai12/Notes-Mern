@@ -57,6 +57,241 @@ The entire nervous system runs on **Kafka (Event-Driven Architecture)** and **RE
 * **mpn-enrichment** and **1data-swift** are CPU and Memory intensive (Headless Chrome).
 In a monolith, a single user generating a massive PDF would consume all CPUs, slowing down the login and API requests for everyone else. By splitting these, we can give the PDF worker 4GB of RAM and 4 CPUs, while the Backend stays light at 512MB RAM.
 
+#### Q5: Two users submit BOM optimization at the same time. User B has to wait 15 minutes for User A to finish. Why does this happen and how do you fix it?
+
+**Answer:** This is a **sequential processing bottleneck** in our Kafka consumer.
+
+**Root Cause:** In `bom-optimization-consumer.service.ts`, the consumer is configured with:
+```js
+await this.consumer.run({
+  partitionsConsumedConcurrently: 1, // ← Only processes ONE job at a time
+  eachBatch: async ({ batch }) => {
+    for (const message of batch.messages) {
+      await this.processSingleOptimizationJob(job, keepAlive); // Blocks until done
+    }
+  }
+});
+```
+
+**What happens:**
+```
+User A → POST /optimize → Kafka → Consumer picks it up → 15 min processing ⏳
+User B → POST /optimize → Kafka → Message sits in queue WAITING for A to finish
+```
+
+The HTTP endpoint is fine (returns 202 immediately), but the background consumer processes jobs **one at a time** because:
+1. `partitionsConsumedConcurrently: 1` — consumer handles one partition at a time
+2. If the topic has few partitions, all jobs queue behind each other
+3. Node.js single-threaded nature — even with concurrency > 1, CPU-heavy optimization starves the event loop
+
+**Fix 1: Increase Kafka Partitions + Consumer Concurrency**
+```bash
+# Increase topic partitions (one-time operation)
+kafka-topics.sh --alter --topic bom-optimization --partitions 6
+```
+```js
+// Update consumer config
+await this.consumer.run({
+  partitionsConsumedConcurrently: 6, // ← Now handles 6 jobs in parallel
+  eachBatch: async ({ batch }) => { ... }
+});
+// Note: risk-metrics consumer already uses partitionsConsumedConcurrently: 3
+```
+
+**Fix 2: Worker Threads (offload CPU work from event loop)**
+```js
+const { Worker } = require('worker_threads');
+
+async processSingleOptimizationJob(job) {
+  return new Promise((resolve, reject) => {
+    const worker = new Worker('./optimization-worker.js', {
+      workerData: { bomId: job.bomId, options: job.options }
+    });
+    worker.on('message', resolve);
+    worker.on('error', reject);
+  });
+  // Main thread is FREE to pick up User B's job immediately
+}
+```
+
+**Fix 3: Horizontal Scaling — Multiple Server Instances**
+```
+Consumer Group: bom-optimization-group
+├── Server 1 → Partition 0, 1  (User A's BOM)
+├── Server 2 → Partition 2, 3  (User B's BOM)
+└── Server 3 → Partition 4, 5  (User C's BOM)
+```
+```bash
+pm2 start server.js -i 4  # 4 instances, Kafka auto-distributes partitions
+```
+
+**Best approach:** Combine all three — increase partitions, use worker threads for CPU-heavy `optimizeBom()` logic, and scale horizontally with PM2/Kubernetes.
+
+---
+
+#### Q6: You have 50 Million records in MongoDB. Your processing loop crashes with OOM, queries take 30 seconds, and the API is slow. How do you optimize?
+
+**Answer:** This requires optimization at **three layers**: the loop, the query, and the API.
+
+**Layer 1: Fix the Processing Loop (OOM crash)**
+```js
+// ❌ CRASHES — loads 50M documents into memory at once
+const allItems = await BomLine.find({}); // 💥 OOM — tries to load ~40GB into RAM
+for (const item of allItems) {
+  await processItem(item);
+}
+
+// ✅ Cursor-based streaming — uses ~50MB RAM regardless of collection size
+const cursor = BomLine.find({}).lean().cursor({ batchSize: 500 });
+for await (const item of cursor) {
+  await processItem(item);
+}
+
+// ✅ Even better: Range-based pagination (fast at any offset)
+let lastId = null;
+while (true) {
+  const query = lastId ? { _id: { $gt: lastId } } : {};
+  const batch = await BomLine.find(query).sort({ _id: 1 }).limit(1000).lean();
+  if (batch.length === 0) break;
+  await Promise.all(batch.map(processItem));
+  lastId = batch[batch.length - 1]._id;
+}
+// Uses _id index — O(log n) at every page, never slows down
+```
+
+**Layer 2: Fix Slow Queries (30 seconds → 3ms with Indexes)**
+```js
+// ❌ SLOW: Full collection scan on 50M records
+const results = await BomLine.find({ bomId: bomId, status: 'matched' })
+  .sort({ updatedAt: -1 });
+
+// Debug with explain()
+const stats = await BomLine.find({ bomId: bomId, status: 'matched' })
+  .explain('executionStats');
+// totalDocsExamined: 50000000 ← FULL SCAN! No index!
+// executionTimeMillis: 30000
+
+// ✅ Create compound index (follow ESR rule: Equality → Sort → Range)
+db.bomlines.createIndex({ bomId: 1, status: 1, updatedAt: -1 });
+
+// After index:
+// totalDocsExamined: 150 ← Only scanned matching docs!
+// executionTimeMillis: 3
+```
+
+**Index types we use in 1data:**
+```js
+// Compound index for BOM queries
+db.bomlines.createIndex({ bomId: 1, status: 1, updatedAt: -1 });
+
+// Partial index — only index active optimizations (saves 90% space)
+db.optimizations.createIndex(
+  { status: 1, createdAt: -1 },
+  { partialFilterExpression: { status: { $in: ['PENDING', 'PROCESSING'] } } }
+);
+// Indexes only ~1% of documents instead of all 50M
+
+// TTL index — auto-delete old temp data
+db.uploadChunks.createIndex({ createdAt: 1 }, { expireAfterSeconds: 86400 });
+
+// Text index for search
+db.bomlines.createIndex({ mpn: 'text', description: 'text' });
+```
+
+**Index anti-patterns to avoid:**
+```js
+// ❌ DON'T: Index every field separately
+db.bomlines.createIndex({ bomId: 1 });
+db.bomlines.createIndex({ status: 1 });
+db.bomlines.createIndex({ updatedAt: 1 });
+// 3 indexes use 3x RAM and slow down every write
+
+// ✅ DO: One compound index serves multiple query patterns
+db.bomlines.createIndex({ bomId: 1, status: 1, updatedAt: -1 });
+// Serves: find({bomId}), find({bomId, status}), find({bomId, status}).sort({updatedAt})
+
+// ❌ DON'T: Use $ne (can't use indexes efficiently)
+db.bomlines.find({ status: { $ne: 'deleted' } }); // Scans almost everything
+
+// ✅ DO: Rewrite as positive match
+db.bomlines.find({ status: { $in: ['matched', 'pending', 'unmatched'] } });
+```
+
+**Layer 3: Make the API Fast**
+```js
+// ❌ SLOW: Fetches all fields + N+1 queries
+const lines = await BomLine.find({ bomId });
+for (const line of lines) {
+  line.supplier = await Supplier.findById(line.supplierId); // N extra queries!
+}
+
+// ✅ FAST: Projection + $lookup + lean + cursor pagination
+app.get('/api/bom/:bomId/lines', async (req, res) => {
+  const { cursor, limit = 50 } = req.query;
+
+  // Check Redis cache first
+  const cacheKey = `bom:${req.params.bomId}:lines:${cursor || 'first'}`;
+  const cached = await redis.get(cacheKey);
+  if (cached) return res.json(JSON.parse(cached)); // 1ms!
+
+  // Optimized aggregation
+  const query = cursor ? { _id: { $gt: new ObjectId(cursor) }, bomId } : { bomId };
+  const lines = await BomLine.aggregate([
+    { $match: query },
+    { $sort: { _id: 1 } },
+    { $limit: limit + 1 },
+    { $lookup: {
+      from: 'suppliers',
+      localField: 'supplierId',
+      foreignField: '_id',
+      as: 'supplier',
+      pipeline: [{ $project: { name: 1, rating: 1 } }]
+    }},
+    { $unwind: { path: '$supplier', preserveNullAndEmptyArrays: true } },
+    { $project: { mpn: 1, quantity: 1, price: 1, status: 1, supplier: 1 } }
+  ]);
+
+  const hasNext = lines.length > limit;
+  if (hasNext) lines.pop();
+
+  const result = {
+    data: lines,
+    nextCursor: hasNext ? lines[lines.length - 1]._id : null,
+  };
+
+  await redis.setex(cacheKey, 300, JSON.stringify(result)); // Cache 5 min
+  res.json(result);
+});
+```
+
+**Layer 4: Bulk Operations (for loop performance)**
+```js
+// ❌ SLOW: 50K individual writes (50K round-trips to MongoDB)
+for (const line of optimizedLines) {
+  await BomOptLine.updateOne({ _id: line._id }, { $set: line });
+}
+
+// ✅ FAST: Single bulk write (1 round-trip)
+await BomOptLine.bulkWrite(
+  optimizedLines.map(line => ({
+    updateOne: { filter: { _id: line._id }, update: { $set: line } }
+  })),
+  { ordered: false } // Unordered = parallel execution inside MongoDB
+);
+// 50K updates: 45 seconds → 2 seconds
+```
+
+**Performance summary for our 1data project:**
+| Optimization | Before | After |
+|-------------|--------|-------|
+| Add compound index on bomLines | 30s query | 3ms |
+| `.lean()` + `.select()` projection | 50ms | 15ms |
+| Fix N+1 with `$lookup` | 15ms + 50 queries | 15ms (1 query) |
+| Redis caching | 15ms | 1ms (cache hit) |
+| `bulkWrite` instead of loop | 45s for 50K writes | 2s |
+| Cursor streaming for 50M records | OOM crash | ~50MB RAM |
+| Cursor pagination instead of skip/offset | Degrades at high pages | Constant speed |
+
 ---
 
 ### 🗺️ System Architecture Diagram
