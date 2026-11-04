@@ -1,0 +1,8 @@
+{
+  "label": "Divide & Conquer",
+  "position": 17,
+  "link": {
+    "type": "generated-index",
+    "description": "Split the problem, solve each half recursively, then combine — the engine behind merge sort, quickselect, closest pair, and more."
+  }
+}

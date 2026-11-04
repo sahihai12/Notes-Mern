@@ -1,0 +1,8 @@
+{
+  "label": "Graph",
+  "position": 10,
+  "link": {
+    "type": "generated-index",
+    "description": "Vertices and edges — traversal, shortest paths, spanning trees, ordering and connectivity."
+  }
+}

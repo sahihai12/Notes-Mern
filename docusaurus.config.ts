@@ -182,6 +182,11 @@ const config: Config = {
           position: "left",
         },
         {
+          to: "/docs/dsa/intro",
+          label: "DSA",
+          position: "left",
+        },
+        {
           href: "https://github.com/sahihai12",
           label: "GitHub",
           position: "right",

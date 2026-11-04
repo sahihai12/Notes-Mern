@@ -1,0 +1,8 @@
+{
+  "label": "Heap / Priority Queue",
+  "position": 9,
+  "link": {
+    "type": "generated-index",
+    "description": "Binary heaps and priority queues — from core structure to Top-K, scheduling, multi-way merge, running statistics, and graph algorithms."
+  }
+}

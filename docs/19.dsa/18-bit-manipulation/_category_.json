@@ -1,0 +1,8 @@
+{
+  "label": "Bit Manipulation",
+  "position": 18,
+  "link": {
+    "type": "generated-index",
+    "description": "Master bitwise operations for fast, low-level tricks — masks, XOR identities, power-of-two checks, and subset enumeration."
+  }
+}

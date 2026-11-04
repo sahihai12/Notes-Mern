@@ -1,0 +1,8 @@
+{
+  "label": "Arrays",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Core array patterns for technical interviews — from sliding windows to matrix traversal."
+  }
+}

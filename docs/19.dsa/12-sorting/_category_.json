@@ -1,0 +1,8 @@
+{
+  "label": "Sorting Algorithms",
+  "position": 12,
+  "link": {
+    "type": "generated-index",
+    "description": "Every important sorting algorithm — definition, real-world analogy, Mermaid diagram, easy JavaScript code, dry run, and Big-O. From Bubble Sort to Tim Sort."
+  }
+}

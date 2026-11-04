@@ -1,0 +1,8 @@
+{
+  "label": "Math & Number Theory",
+  "position": 19,
+  "link": {
+    "type": "generated-index",
+    "description": "GCD, primes, modular arithmetic and combinatorics — the toolkit behind many 'trick' problems."
+  }
+}

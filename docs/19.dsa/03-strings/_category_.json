@@ -1,0 +1,8 @@
+{
+  "label": "Strings",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Immutable character sequences — pattern matching, palindromes, and hashing dominate this space. Master these patterns to tackle the most common string interview problems."
+  }
+}

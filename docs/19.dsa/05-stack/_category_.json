@@ -1,0 +1,8 @@
+{
+  "label": "Stack",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "LIFO data structure patterns — monotonic stack, expression evaluation, and stack design problems that appear constantly in interviews."
+  }
+}

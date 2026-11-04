@@ -1,0 +1,8 @@
+{
+  "label": "Binary Search",
+  "position": 13,
+  "link": {
+    "type": "generated-index",
+    "description": "Halve the search space each step — classic on sorted arrays, and powerful as 'binary search on the answer'."
+  }
+}

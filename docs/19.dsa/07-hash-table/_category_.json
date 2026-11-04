@@ -1,0 +1,8 @@
+{
+  "label": "Hash Table / HashMap",
+  "position": 7,
+  "link": {
+    "type": "generated-index",
+    "description": "Master O(1) lookup with hash tables — counting, grouping, de-duplication, and beyond."
+  }
+}

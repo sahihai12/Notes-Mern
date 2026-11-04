@@ -1,0 +1,8 @@
+{
+  "label": "Trees",
+  "position": 8,
+  "link": {
+    "type": "generated-index",
+    "description": "Hierarchical, recursive structures — from traversal orders to specialised trees for range queries."
+  }
+}

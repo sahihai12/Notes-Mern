@@ -1,0 +1,8 @@
+{
+  "label": "Recursion & Backtracking",
+  "position": 14,
+  "link": {
+    "type": "generated-index",
+    "description": "Explore decision trees and prune invalid branches — subsets, permutations, and grid solvers."
+  }
+}

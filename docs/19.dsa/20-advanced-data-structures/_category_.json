@@ -1,0 +1,8 @@
+{
+  "label": "Advanced Data Structures",
+  "position": 20,
+  "link": {
+    "type": "generated-index",
+    "description": "Specialised structures for range queries and heavy tree paths — mostly competitive-programming territory."
+  }
+}

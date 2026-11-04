@@ -1,0 +1,8 @@
+{
+  "label": "Disjoint Set Union",
+  "position": 11,
+  "link": {
+    "type": "generated-index",
+    "description": "Near-O(1) union and find with path compression and union by rank — the backbone of Kruskal's MST and graph connectivity problems."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "label": "Advanced Algorithms",
+  "position": 21,
+  "link": {
+    "type": "generated-index",
+    "description": "String automata, network flow, game theory and randomization — the deep end for the hardest interviews."
+  }
+}
